@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Parental Bonding &amp; Identity Development — SACAP</title>
+<style>
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+
+/* ── VARIABLES ── */
+:root {
+  --purple: #5c2d91;
+  --purple-light: #ede7f6;
+  --teal: #00a99d;
+  --teal-light: #e0f5f3;
+  --text: #202124;
+  --text2: #5f6368;
+  --text3: #9aa0a6;
+  --border: #dadce0;
+  --white: #ffffff;
+  --bg: #f0ebf8;
+  --red: #d93025;
+  --red-light: #fce8e6;
+  --green: #1e8e3e;
+  --r: 8px;
+  --rl: 12px;
+}
+
+/* ── BODY ── */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  padding-bottom: 60px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HEADER — NOT sticky to avoid WebView scroll bugs ── */
+.site-header {
+  background: var(--purple);
+  padding: 14px 18px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+.hdr-inner { display: flex; align-items: center; gap: 12px; max-width: 720px; margin: 0 auto; }
+.hdr-name { font-size: 18px; font-weight: 700; color: #fff; letter-spacing: 1px; line-height: 1.1; }
+.hdr-sub { font-size: 10px; color: rgba(255,255,255,0.65); letter-spacing: 0.2px; }
+.hdr-sep { width: 1px; height: 30px; background: rgba(255,255,255,0.25); flex-shrink: 0; }
+.hdr-title { font-size: 12px; color: rgba(255,255,255,0.8); }
+
+/* ── PAGES ── */
+.page { display: none; max-width: 720px; margin: 0 auto; padding: 20px 14px 0; }
+.page.active { display: block; }
+
+/* ── CARD ── */
+.card {
+  background: var(--white);
+  border-radius: var(--rl);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1), 0 2px 8px rgba(0,0,0,0.06);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.card-top { border-top: 7px solid var(--purple); }
+.card-body { padding: 22px 20px 18px; }
+
+.sec-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin-bottom: 6px;
+}
+.card-h1 { font-size: 24px; font-weight: 700; color: var(--text); line-height: 1.2; margin-bottom: 6px; }
+.card-h2 { font-size: 18px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+.card-sub { font-size: 13px; color: var(--text2); margin-bottom: 16px; }
+
+/* ── PROGRESS ── */
+.prog-wrap {
+  background: var(--purple-light);
+  padding: 11px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid #ddd;
+}
+.prog-track { flex: 1; height: 4px; background: rgba(92,45,145,0.18); border-radius: 2px; overflow: hidden; }
+.prog-fill { height: 100%; background: var(--purple); border-radius: 2px; }
+.prog-txt { font-size: 12px; color: var(--purple); font-weight: 600; white-space: nowrap; min-width: 58px; text-align: right; }
+
+/* ── INFO / WARN / ERROR BLOCKS ── */
+.info-blk {
+  background: var(--teal-light);
+  border-left: 3px solid var(--teal);
+  border-radius: 0 6px 6px 0;
+  padding: 11px 14px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  color: #004d47;
+  line-height: 1.55;
+}
+.warn-blk {
+  background: #fef7e0;
+  border-left: 3px solid #f9ab00;
+  border-radius: 0 6px 6px 0;
+  padding: 11px 14px;
+  margin: 14px 20px;
+  font-size: 13px;
+  color: #603d00;
+  line-height: 1.55;
+}
+.err-blk {
+  background: var(--red-light);
+  border-left: 3px solid var(--red);
+  border-radius: 0 6px 6px 0;
+  padding: 11px 14px;
+  font-size: 13px;
+  color: #7b1f18;
+  line-height: 1.5;
+  margin-top: 12px;
+  display: none;
+}
+.err-blk.show { display: block; }
+
+/* ── CONSENT LIST ── */
+.c-list { list-style: none; margin: 0 0 18px; padding: 0; }
+.c-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 0;
+  font-size: 13px;
+  border-bottom: 1px solid #f1f1f1;
+}
+.c-list li:last-child { border-bottom: none; }
+.c-list li::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--teal);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+.divider { height: 1px; background: var(--border); margin: 18px 0; }
+
+/* ── CONSENT CHECKBOX ── */
+.c-check-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--purple-light);
+  border-radius: var(--r);
+  padding: 14px 16px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  /* Make tap area generous */
+  min-height: 56px;
+}
+/* Large visible checkbox */
+.c-check-wrap input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  margin-top: 1px;
+  accent-color: var(--purple);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.c-check-wrap span { font-size: 13px; color: var(--text); line-height: 1.5; }
+
+/* ── FORM FIELDS ── */
+.form-row { margin-bottom: 18px; }
+.f-label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+.f-label .req { color: var(--red); margin-left: 2px; }
+select, input[type="number"] {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-family: inherit;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  background: var(--white);
+  color: var(--text);
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+}
+select:focus, input:focus { border-color: var(--purple); }
+select {
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235f6368' stroke-width='1.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+.f-err { font-size: 12px; color: var(--red); margin-top: 5px; display: none; }
+.has-err select, .has-err input { border-color: var(--red); }
+.has-err .f-err { display: block; }
+
+/* ── CAREGIVER OPTIONS ── */
+.cg-opts { display: flex; flex-direction: column; gap: 10px; margin-bottom: 6px; }
+.cg-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 13px 15px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.15s, background 0.15s;
+}
+.cg-opt:active { background: var(--purple-light); }
+.cg-opt.sel { border-color: var(--purple); background: var(--purple-light); }
+.cg-opt input[type="radio"] {
+  width: 20px; height: 20px; min-width: 20px;
+  accent-color: var(--purple);
+  flex-shrink: 0;
+  margin-top: 2px;
+  cursor: pointer;
+}
+.cg-lbl { font-size: 14px; font-weight: 600; color: var(--text); }
+.cg-desc { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+/* ── INSTRUMENT HEADER ── */
+.inst-hdr {
+  background: linear-gradient(135deg, #5c2d91 0%, #7b3fb5 100%);
+  padding: 18px 20px;
+}
+.inst-hdr.teal { background: linear-gradient(135deg, #00897b 0%, #00a99d 100%); }
+.inst-hdr .sec-label { color: rgba(255,255,255,0.6); margin-bottom: 4px; }
+.inst-hdr h2 { font-size: 19px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+.inst-hdr p { font-size: 12px; color: rgba(255,255,255,0.78); }
+
+/* ── PARENT SUBHEADER ── */
+.par-sub {
+  background: #f8f9fa;
+  border-bottom: 1px solid var(--border);
+  padding: 13px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.par-lbl { font-size: 15px; font-weight: 600; color: var(--text); }
+.par-chip {
+  background: var(--purple-light);
+  color: var(--purple);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+/* ── SCALE STRIP ── */
+.scale-strip {
+  background: #f8f9fa;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 20px;
+  font-size: 12px;
+  color: var(--text2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.sp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 1px;
+}
+.sp-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── QUESTION BLOCKS ── */
+.q-wrap { padding: 0 20px; }
+.q-blk {
+  padding: 16px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+.q-blk:last-child { border-bottom: none; padding-bottom: 4px; }
+.q-num { font-size: 11px; color: var(--text3); font-weight: 600; margin-bottom: 4px; }
+.q-txt { font-size: 14px; color: var(--text); margin-bottom: 13px; line-height: 1.5; }
+
+/* ── SCALE BUTTONS ── */
+.sc-grp { display: flex; gap: 5px; }
+.sc-item { flex: 1; position: relative; }
+.sc-item input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 100%; height: 100%;
+  top: 0; left: 0;
+  margin: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+.sc-btn {
+  display: block;
+  text-align: center;
+  padding: 10px 3px 8px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  background: var(--white);
+  pointer-events: none;
+  transition: border-color 0.12s, background 0.12s;
+}
+.sc-n {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text2);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.sc-d {
+  display: block;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: transparent;
+  margin: 0 auto;
+}
+.sc-item input:checked ~ .sc-btn {
+  border-color: var(--purple);
+  background: var(--purple);
+}
+.sc-item input:checked ~ .sc-btn .sc-n { color: #fff; }
+.sc-item input:checked ~ .sc-btn .sc-d { background: rgba(255,255,255,0.4); }
+.sc-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  font-size: 11px;
+  color: var(--text3);
+}
+
+/* ── NAV ROW ── */
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-top: 1px solid #f0f0f0;
+  gap: 10px;
+}
+/* BUTTONS — large tap targets, no :hover dependency */
+.btn {
+  font-size: 15px;
+  font-weight: 700;
+  padding: 13px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  display: inline-block;
+  text-align: center;
+  letter-spacing: 0.2px;
+  /* Minimum touch target */
+  min-height: 48px;
+  min-width: 100px;
+}
+.btn-p { background: var(--purple); color: #fff; }
+.btn-p:active { background: #4a2175; }
+.btn-g {
+  background: transparent;
+  color: var(--purple);
+  border: 2px solid var(--purple);
+}
+.btn-g:active { background: var(--purple-light); }
+
+/* ── REVIEW ROWS ── */
+.rv-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f1f3f4;
+  font-size: 13px;
+}
+.rv-row:last-child { border-bottom: none; }
+.rv-lbl { color: var(--text2); }
+.rv-ok { font-weight: 600; color: var(--green); }
+.rv-ok::before { content: '✓  '; }
+.rv-no { font-weight: 600; color: var(--red); }
+
+/* ── COMPLETE / INELIGIBLE ── */
+.end-wrap { padding: 44px 20px; text-align: center; }
+.end-ring {
+  width: 76px; height: 76px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 30px;
+}
+.ring-ok { background: var(--teal-light); color: var(--teal); }
+.ring-no { background: var(--red-light); color: var(--red); }
+.end-wrap h2 { font-size: 21px; font-weight: 700; margin-bottom: 10px; }
+.end-wrap p { font-size: 13px; color: var(--text2); max-width: 420px; margin: 0 auto 10px; line-height: 1.6; }
+.eth-chip {
+  display: inline-block;
+  background: var(--purple-light);
+  color: var(--purple);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-top: 14px;
+}
+
+.spacer { height: 40px; }
+
+/* ── FOOTER NOTE ── */
+.foot-note {
+  font-size: 12px;
+  color: var(--text3);
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="hdr-inner">
+    <div>
+      <div class="hdr-name">SACAP</div>
+      <div class="hdr-sub">The South African College of Applied Psychology</div>
+    </div>
+    <div class="hdr-sep"></div>
+    <span class="hdr-title">Postgraduate Research Survey</span>
+  </div>
+</header>
+
+<!-- ════ PAGE 1 — CONSENT ════ -->
+<div class="page active" id="pg-consent">
+  <div class="card card-top">
+    <div class="card-body">
+      <p class="sec-label">Faculty of Applied Psychology</p>
+      <h1 class="card-h1">Parental Bonding &amp; Identity Development</h1>
+      <p class="card-sub">BSocSci Honours in Psychology — Postgraduate Research Study</p>
+
+      <div class="info-blk">
+        <strong>Please read carefully before proceeding.</strong><br>
+        This study investigates the relationship between perceived parental bonding and identity development in South African university students. The survey takes approximately 15–20 minutes to complete.
+      </div>
+
+      <h3 style="font-size:15px;font-weight:600;margin-bottom:11px;">What you need to know</h3>
+      <ul class="c-list">
+        <li>Participation is entirely voluntary. You may withdraw at any point without consequence.</li>
+        <li>All responses are completely anonymous. No identifying information is collected.</li>
+        <li>Your data will be stored securely and used solely for academic research purposes.</li>
+        <li>This study has been classified as <strong>Low Risk</strong> by SACAP's Research Ethics Committee.</li>
+        <li>If you experience any distress, please contact your institution's student counselling services.</li>
+        <li>Questions may be directed to your Programme Coordinator or rec@sacap.edu.za</li>
+      </ul>
+
+      <div class="divider"></div>
+
+      <div class="c-check-wrap" id="consent-wrap">
+        <input type="checkbox" id="consent-box">
+        <span>I confirm that I have read and understood the information above. I am 18 years of age or older, I am currently enrolled at a South African higher education institution, and I agree to participate voluntarily.</span>
+      </div>
+      <div class="err-blk" id="consent-err">Please tick the checkbox above to confirm your consent before continuing.</div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" style="width:0%"></div></div>
+      <span class="prog-txt">Step 1 of 7</span>
+    </div>
+    <div class="nav-row">
+      <span class="foot-note">Ethics Ref. No. [Pending REC]</span>
+      <button class="btn btn-p" id="btn-consent">Begin Survey →</button>
+    </div>
+  </div>
+  <div class="spacer"></div>
+</div>
+
+<!-- ════ PAGE 2 — DEMOGRAPHICS ════ -->
+<div class="page" id="pg-demo">
+  <div class="card card-top">
+    <div class="card-body">
+      <p class="sec-label">Section 1 of 3</p>
+      <h2 class="card-h2">Demographic Information</h2>
+      <p class="card-sub">All fields are required.</p>
+
+      <div class="form-row" id="row-age">
+        <label class="f-label" for="age">Age <span class="req">*</span></label>
+        <input type="number" id="age" min="18" max="35" placeholder="Enter your age (18–35)" inputmode="numeric">
+        <p class="f-err">Please enter a valid age between 18 and 35.</p>
+      </div>
+
+      <div class="form-row" id="row-gender">
+        <label class="f-label" for="gender">Gender identity <span class="req">*</span></label>
+        <select id="gender">
+          <option value="">Select an option...</option>
+          <option>Man</option>
+          <option>Woman</option>
+          <option>Non-binary / gender non-conforming</option>
+          <option>Prefer to self-describe</option>
+          <option>Prefer not to say</option>
+        </select>
+        <p class="f-err">Please select an option.</p>
+      </div>
+
+      <div class="form-row" id="row-race">
+        <label class="f-label" for="race">Racial / ethnic background <span class="req">*</span></label>
+        <select id="race">
+          <option value="">Select an option...</option>
+          <option>Black African</option>
+          <option>Coloured</option>
+          <option>Indian / South Asian</option>
+          <option>White</option>
+          <option>Mixed / other</option>
+          <option>Prefer not to say</option>
+        </select>
+        <p class="f-err">Please select an option.</p>
+      </div>
+
+      <div class="form-row" id="row-year">
+        <label class="f-label" for="year">Year of study <span class="req">*</span></label>
+        <select id="year">
+          <option value="">Select an option...</option>
+          <option>1st year</option>
+          <option>2nd year</option>
+          <option>3rd year</option>
+          <option>Honours / 4th year</option>
+          <option>Postgraduate (Masters / Doctoral)</option>
+        </select>
+        <p class="f-err">Please select an option.</p>
+      </div>
+
+      <div class="form-row" id="row-inst">
+        <label class="f-label" for="inst">Type of institution <span class="req">*</span></label>
+        <select id="inst">
+          <option value="">Select an option...</option>
+          <option>University</option>
+          <option>University of Technology</option>
+          <option>Private higher education institution</option>
+        </select>
+        <p class="f-err">Please select an option.</p>
+      </div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" style="width:14%"></div></div>
+      <span class="prog-txt">Step 2 of 7</span>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-g" id="btn-demo-back">← Back</button>
+      <button class="btn btn-p" id="btn-demo-next">Continue →</button>
+    </div>
+  </div>
+  <div class="spacer"></div>
+</div>
+
+<!-- ════ PAGE 3 — CAREGIVER SETUP ════ -->
+<div class="page" id="pg-cg">
+  <div class="card card-top">
+    <div class="card-body">
+      <p class="sec-label">Section 2 of 3 — Before you begin</p>
+      <h2 class="card-h2">About your caregivers</h2>
+      <p class="card-sub">The next section asks about parental behaviour during the first 16 years of your life. Please select the option that best describes your situation.</p>
+
+      <div class="cg-opts" id="cg-opts">
+        <label class="cg-opt" id="cg-both">
+          <input type="radio" name="cg" value="both">
+          <div>
+            <div class="cg-lbl">I was raised by both a mother and father (or two primary caregivers)</div>
+            <div class="cg-desc">You will complete the questionnaire twice — once for each caregiver.</div>
+          </div>
+        </label>
+        <label class="cg-opt" id="cg-monly">
+          <input type="radio" name="cg" value="mother_only">
+          <div>
+            <div class="cg-lbl">I was raised primarily by a mother or maternal caregiver only</div>
+            <div class="cg-desc">You will complete the questionnaire once, for your mother / maternal caregiver.</div>
+          </div>
+        </label>
+        <label class="cg-opt" id="cg-fonly">
+          <input type="radio" name="cg" value="father_only">
+          <div>
+            <div class="cg-lbl">I was raised primarily by a father or paternal caregiver only</div>
+            <div class="cg-desc">You will complete the questionnaire once, for your father / paternal caregiver.</div>
+          </div>
+        </label>
+        <label class="cg-opt" id="cg-none">
+          <input type="radio" name="cg" value="none">
+          <div>
+            <div class="cg-lbl">I did not have a consistent parental or caregiver figure during childhood</div>
+            <div class="cg-desc">Unfortunately this survey requires caregiver recall to complete. You will not be able to continue.</div>
+          </div>
+        </label>
+      </div>
+      <div class="err-blk" id="cg-err">Please select one of the options above.</div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" style="width:28%"></div></div>
+      <span class="prog-txt">Step 3 of 7</span>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-g" id="btn-cg-back">← Back</button>
+      <button class="btn btn-p" id="btn-cg-next">Continue →</button>
+    </div>
+  </div>
+  <div class="spacer"></div>
+</div>
+
+<!-- ════ PAGE 4 — PBI FIRST ════ -->
+<div class="page" id="pg-pbi1">
+  <div class="card" style="overflow:hidden;">
+    <div class="inst-hdr">
+      <p class="sec-label">Section 2 of 3 · Parental Bonding Instrument (PBI)</p>
+      <h2 id="pbi1-title">About your mother / primary caregiver</h2>
+      <p>Parker, Tupling &amp; Brown (1979) · 25 items · 4-point scale</p>
+    </div>
+    <div class="par-sub">
+      <span class="par-lbl" id="pbi1-label">Mother / Primary Caregiver</span>
+      <span class="par-chip" id="pbi1-chip">Part 1 of 2</span>
+    </div>
+    <div class="scale-strip">
+      <strong style="color:var(--text);margin-right:4px;">Scale:</strong>
+      <span class="sp"><span class="sp-dot" style="background:#ddd;"></span>0 — Very unlike</span>
+      <span class="sp"><span class="sp-dot" style="background:#9575cd;"></span>2 — Moderately like</span>
+      <span class="sp"><span class="sp-dot" style="background:var(--purple);"></span>3 — Very like</span>
+    </div>
+    <div class="warn-blk">For each statement, indicate how much it describes how this person behaved toward you during the <strong>first 16 years of your life</strong>.</div>
+    <div class="q-wrap" id="pbi1-items"></div>
+    <div class="err-blk" id="pbi1-err" style="margin:0 20px 14px;"></div>
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" style="width:42%"></div></div>
+      <span class="prog-txt" id="pbi1-step">Step 4 of 7</span>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-g" id="btn-pbi1-back">← Back</button>
+      <button class="btn btn-p" id="btn-pbi1-next">Continue →</button>
+    </div>
+  </div>
+  <div class="spacer"></div>
+</div>
+
+<!-- ════ PAGE 5 — PBI SECOND ════ -->
+<div class="page" id="pg-pbi2">
+  <div class="card" style="overflow:hidden;">
+    <div class="inst-hdr">
+      <p class="sec-label">Section 2 of 3 · Parental Bonding Instrument (PBI)</p>
+      <h2>About your father / secondary caregiver</h2>
+      <p>Parker, Tupling &amp; Brown (1979) · 25 items · 4-point scale</p>
+    </div>
+    <div class="par-sub">
+      <span class="par-lbl">Father / Secondary Caregiver</span>
+      <span class="par-chip">Part 2 of 2</span>
+    </div>
+    <div class="scale-strip">
+      <strong style="color:var(--text);margin-right:4px;">Scale:</strong>
+      <span class="sp"><span class="sp-dot" style="background:#ddd;"></span>0 — Very unlike</span>
+      <span class="sp"><span class="sp-dot" style="background:#9575cd;"></span>2 — Moderately like</span>
+      <span class="sp"><span class="sp-dot" style="background:var(--purple);"></span>3 — Very like</span>
+    </div>
+    <div class="warn-blk">For each statement, indicate how much it describes how this person behaved toward you during the <strong>first 16 years of your life</strong>.</div>
+    <div class="q-wrap" id="pbi2-items"></div>
+    <div class="err-blk" id="pbi2-err" style="margin:0 20px 14px;"></div>
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" style="width:57%"></div></div>
+      <span class="prog-txt">Step 5 of 7</span>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-g" id="btn-pbi2-back">← Back</button>
+      <button class="btn btn-p" id="btn-pbi2-next">Continue →</button>
+    </div>
+  </div>
+  <div class="spacer"></div>
+</div>
+
+<!-- ════ PAGE 6 — EIPQ ════ -->
+<div class="page" id="pg-eipq">
+  <div class="card" style="overflow:hidden;">
+    <div class="inst-hdr teal">
+      <p class="sec-label">Section 3 of 3 · Ego Identity Process Questionnaire (EIPQ)</p>
+      <h2>Your sense of identity</h2>
+      <p>Balistreri, Busch-Rossnagel &amp; Geisinger (1995) · 32 items · 6-point scale</p>
+    </div>
+    <div class="scale-strip">
+      <strong style="color:var(--text);margin-right:4px;">Scale:</strong>
+      <span class="sp"><span class="sp-dot" style="background:#ddd;"></span>1 — Strongly disagree</span>
+      <span style="color:var(--text3);padding:0 2px;">· · · · ·</span>
+      <span class="sp"><span class="sp-dot" style="background:#00897b;"></span>6 — Strongly agree</span>
+    </div>
+    <div class="warn-blk">These statements relate to your thoughts, feelings, and behaviours across different areas of your life. There are no right or wrong answers — please respond as honestly as possible.</div>
+    <div class="q-wrap" id="eipq-items"></div>
+    <div class="err-blk" id="eipq-err" style="margin:0 20px 14px;"></div>
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" style="width:72%"></div></div>
+      <span class="prog-txt">Step 6 of 7</span>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-g" id="btn-eipq-back">← Back</button>
+      <button class="btn btn-p" id="btn-eipq-next">Review &amp; Submit →</button>
+    </div>
+  </div>
+  <div class="spacer"></div>
+</div>
+
+<!-- ════ PAGE 7 — REVIEW ════ -->
+<div class="page" id="pg-review">
+  <div class="card card-top">
+    <div class="card-body">
+      <p class="sec-label">Final Step</p>
+      <h2 class="card-h2">Review &amp; Submit</h2>
+      <p class="card-sub">Please confirm your completion status below. Once submitted, your anonymous responses cannot be withdrawn.</p>
+      <div id="review-rows"></div>
+      <div class="info-blk" style="margin-top:16px;margin-bottom:0;">By submitting, you confirm that all responses are your own and will be used anonymously for academic research in accordance with SACAP's Research Ethics Policy.</div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-track"><div class="prog-fill" style="width:90%"></div></div>
+      <span class="prog-txt">Step 7 of 7</span>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-g" id="btn-review-back">← Back</button>
+      <button class="btn btn-p" id="btn-submit">Submit ✓</button>
+    </div>
+  </div>
+  <div class="spacer"></div>
+</div>
+
+<!-- ════ PAGE 8 — COMPLETE ════ -->
+<div class="page" id="pg-done">
+  <div class="card">
+    <div class="end-wrap">
+      <div class="end-ring ring-ok">✓</div>
+      <h2>Thank you for participating</h2>
+      <p>Your responses have been recorded anonymously. Your contribution will help advance understanding of identity development in the South African context.</p>
+      <p>If you experienced any distress completing this survey, please contact your institution's student counselling services.</p>
+      <div class="eth-chip">SACAP Ethics Ref. No. [Pending REC Approval]</div>
+    </div>
+  </div>
+  <div class="spacer"></div>
+</div>
+
+<!-- ════ PAGE 9 — INELIGIBLE ════ -->
+<div class="page" id="pg-ineligible">
+  <div class="card">
+    <div class="end-wrap">
+      <div class="end-ring ring-no">✕</div>
+      <h2>Thank you for your time</h2>
+      <p>This study specifically investigates recalled parental bonding experiences. Without at least one caregiver figure to reflect upon, we are unable to include your responses in the analysis.</p>
+      <p>This does not reflect anything negative about your circumstances. We appreciate your honesty and willingness to participate.</p>
+      <p>Questions? Contact rec@sacap.edu.za</p>
+    </div>
+  </div>
+  <div class="spacer"></div>
+</div>
+
+<script>
+/* ══════════════════════════════════════
+   DATA
+══════════════════════════════════════ */
+var PBI = [
+  'Spoke to me with a warm and friendly voice',
+  'Did not help me as much as I needed',
+  'Let me do those things I liked doing',
+  'Seemed emotionally cold to me',
+  'Appeared to understand my problems and worries',
+  'Was affectionate to me',
+  'Liked me to make my own decisions',
+  'Did not want me to grow up',
+  'Tried to control everything I did',
+  'Invaded my privacy',
+  'Enjoyed talking things over with me',
+  'Frequently smiled at me',
+  'Tended to baby me',
+  'Did not seem to understand what I needed or wanted',
+  'Let me decide things for myself',
+  'Made me feel I wasn\'t wanted',
+  'Could make me feel better when I was upset',
+  'Did not talk with me very much',
+  'Tried to make me dependent on them',
+  'Felt I could not look after myself unless they were around',
+  'Gave me as much freedom as I wanted',
+  'Let me go out as often as I wanted',
+  'Was overprotective of me',
+  'Did not praise me',
+  'Let me dress in any way I pleased'
+];
+
+var EIPQ = [
+  { t: 'I have spent a lot of time reading and talking to people about career options.', d: 'Occupation' },
+  { t: 'I have decided on a career, and I understand what it will take to reach my goal.', d: 'Occupation' },
+  { t: 'I have been actively questioning my religious beliefs.', d: 'Religion' },
+  { t: 'I have a clear sense of my religious identity and what I believe.', d: 'Religion' },
+  { t: 'I have been thinking about what political party or set of beliefs I support.', d: 'Politics' },
+  { t: 'I know what my political views are and which party I support.', d: 'Politics' },
+  { t: 'I am trying to decide what values are most important to me.', d: 'Values' },
+  { t: 'I have a clear sense of my personal values and what they mean for my life.', d: 'Values' },
+  { t: 'I have been thinking about the kind of relationship I want with my family.', d: 'Family' },
+  { t: 'I know what I want from my family relationships and what role they play in my life.', d: 'Family' },
+  { t: 'I have been trying different types of friendships to see what feels right to me.', d: 'Friendships' },
+  { t: 'I have a clear idea of the qualities I value in friends and what I expect from friendships.', d: 'Friendships' },
+  { t: 'I have been exploring what I want in a romantic relationship.', d: 'Dating' },
+  { t: 'I have a clear sense of what I want from romantic relationships.', d: 'Dating' },
+  { t: 'I have been thinking about what gender roles mean to me and how they relate to my identity.', d: 'Sex Roles' },
+  { t: 'I have a clear sense of my gender identity and what it means for the way I live my life.', d: 'Sex Roles' },
+  { t: 'I am currently exploring different occupational paths before settling on one.', d: 'Occupation' },
+  { t: 'My goals and career plans are well thought out and decided.', d: 'Occupation' },
+  { t: 'I have been questioning beliefs from my upbringing and thinking about what I truly believe.', d: 'Religion' },
+  { t: 'My beliefs about religion and spirituality are firm and well-established.', d: 'Religion' },
+  { t: 'I have been gathering information and questioning different political perspectives.', d: 'Politics' },
+  { t: 'My political views are settled and I rarely find myself questioning them.', d: 'Politics' },
+  { t: 'I often wonder about the values that should guide my decisions in life.', d: 'Values' },
+  { t: 'I have a strong sense of what matters most to me in life.', d: 'Values' },
+  { t: 'I have been re-evaluating the role of family in my life.', d: 'Family' },
+  { t: 'My expectations of family are settled and I feel secure in those relationships.', d: 'Family' },
+  { t: 'I have been thinking about the kinds of friends I want to have in my life.', d: 'Friendships' },
+  { t: 'My friendships feel stable and I have a clear sense of who my close friends are.', d: 'Friendships' },
+  { t: 'I have been exploring what I need from an intimate relationship.', d: 'Dating' },
+  { t: 'I feel settled and confident about what I want in a romantic partner.', d: 'Dating' },
+  { t: 'I have been thinking about gender roles and whether they apply to me.', d: 'Sex Roles' },
+  { t: 'I feel certain about my sense of gender and how it shapes my identity.', d: 'Sex Roles' }
+];
+
+/* ══════════════════════════════════════
+   STATE
+══════════════════════════════════════ */
+var cgConfig = null; // 'both' | 'mother_only' | 'father_only'
+var pbi1Rendered = false;
+var pbi2Rendered = false;
+var eipqRendered = false;
+
+function firstKey() { return cgConfig === 'father_only' ? 'father' : 'mother'; }
+function secondKey() { return 'father'; }
+function hasBoth() { return cgConfig === 'both'; }
+
+/* ══════════════════════════════════════
+   PAGE SHOW — scroll to top of page
+══════════════════════════════════════ */
+function showPage(id) {
+  var pages = document.querySelectorAll('.page');
+  for (var i = 0; i < pages.length; i++) {
+    pages[i].classList.remove('active');
+  }
+  document.getElementById(id).classList.add('active');
+  // WhatsApp WebView safe scroll — no smooth behavior
+  try { window.scrollTo(0, 0); } catch(e) {}
+}
+
+/* ══════════════════════════════════════
+   SAFE SCROLL TO ELEMENT
+   (smooth causes silent crash in some WebViews)
+══════════════════════════════════════ */
+function safeScroll(el) {
+  try {
+    var top = el.getBoundingClientRect().top + window.pageYOffset - 80;
+    window.scrollTo(0, top > 0 ? top : 0);
+  } catch(e) {}
+}
+
+/* ══════════════════════════════════════
+   BUTTON BINDING
+   Uses only 'click' — touchend+preventDefault
+   breaks tap detection inside WhatsApp WebView
+══════════════════════════════════════ */
+function bind(id, fn) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('click', function(e) {
+    e.preventDefault();
+    fn();
+  });
+}
+
+/* ══════════════════════════════════════
+   SHOW / HIDE ERROR
+══════════════════════════════════════ */
+function showErr(id, msg) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  if (msg) el.textContent = msg;
+  el.classList.add('show');
+}
+function hideErr(id) {
+  var el = document.getElementById(id);
+  if (el) el.classList.remove('show');
+}
+
+/* ══════════════════════════════════════
+   CONSENT
+══════════════════════════════════════ */
+function handleConsent() {
+  var box = document.getElementById('consent-box');
+  if (!box.checked) {
+    showErr('consent-err');
+    safeScroll(document.getElementById('consent-err'));
+    return;
+  }
+  hideErr('consent-err');
+  showPage('pg-demo');
+}
+
+/* ══════════════════════════════════════
+   DEMOGRAPHICS
+══════════════════════════════════════ */
+function validateDemo() {
+  var ok = true;
+  var age = parseInt(document.getElementById('age').value, 10);
+  var ageRow = document.getElementById('row-age');
+  if (!age || age < 18 || age > 35) { ageRow.classList.add('has-err'); ok = false; }
+  else ageRow.classList.remove('has-err');
+
+  var fields = ['gender', 'race', 'year', 'inst'];
+  for (var i = 0; i < fields.length; i++) {
+    var el = document.getElementById(fields[i]);
+    var row = document.getElementById('row-' + fields[i]);
+    if (el && !el.value) { row.classList.add('has-err'); ok = false; }
+    else if (row) row.classList.remove('has-err');
+  }
+  if (!ok) {
+    var first = document.querySelector('.has-err');
+    if (first) safeScroll(first);
+  }
+  return ok;
+}
+
+/* ══════════════════════════════════════
+   CAREGIVER SELECTION
+══════════════════════════════════════ */
+// Highlight selected caregiver option
+var cgOpts = document.querySelectorAll('.cg-opt input[type="radio"]');
+for (var i = 0; i < cgOpts.length; i++) {
+  cgOpts[i].addEventListener('change', function() {
+    var all = document.querySelectorAll('.cg-opt');
+    for (var j = 0; j < all.length; j++) all[j].classList.remove('sel');
+    this.closest('.cg-opt').classList.add('sel');
+    hideErr('cg-err');
+  });
+}
+
+function handleCgNext() {
+  var sel = document.querySelector('input[name="cg"]:checked');
+  if (!sel) { showErr('cg-err', 'Please select one of the options above.'); safeScroll(document.getElementById('cg-err')); return; }
+  hideErr('cg-err');
+  if (sel.value === 'none') { showPage('pg-ineligible'); return; }
+  cgConfig = sel.value;
+  setupPBI1();
+  showPage('pg-pbi1');
+}
+
+/* ══════════════════════════════════════
+   PBI RENDER
+══════════════════════════════════════ */
+function renderPBI(containerId, prefix) {
+  var c = document.getElementById(containerId);
+  if (c.dataset.rendered) return;
+  c.dataset.rendered = '1';
+  var html = '';
+  for (var i = 0; i < PBI.length; i++) {
+    var name = prefix + '_p' + (i + 1);
+    var scale = '';
+    for (var v = 0; v <= 3; v++) {
+      scale += '<label class="sc-item"><input type="radio" name="' + name + '" value="' + v + '"><span class="sc-btn"><span class="sc-n">' + v + '</span><span class="sc-d"></span></span></label>';
+    }
+    html += '<div class="q-blk">'
+          + '<p class="q-num">Question ' + (i + 1) + ' of ' + PBI.length + '</p>'
+          + '<p class="q-txt">' + PBI[i] + '</p>'
+          + '<div class="sc-grp">' + scale + '</div>'
+          + '<div class="sc-ends"><span>0 — Very unlike</span><span>3 — Very like</span></div>'
+          + '</div>';
+  }
+  c.innerHTML = html;
+}
+
+function setupPBI1() {
+  var key = firstKey();
+  var only = !hasBoth();
+  var labels = {
+    mother: { title: 'About your mother / primary caregiver', label: 'Mother / Primary Caregiver' },
+    father: { title: 'About your father / primary caregiver', label: 'Father / Primary Caregiver' }
+  };
+  document.getElementById('pbi1-title').textContent = labels[key].title;
+  document.getElementById('pbi1-label').textContent = labels[key].label;
+  document.getElementById('pbi1-chip').textContent = only ? 'Single caregiver' : 'Part 1 of 2';
+  document.getElementById('pbi1-step').textContent = only ? 'Step 4 of 6' : 'Step 4 of 7';
+  renderPBI('pbi1-items', key);
+}
+
+function validatePBI(prefix, errId) {
+  var missing = 0;
+  var firstMissing = null;
+  for (var i = 0; i < PBI.length; i++) {
+    var name = prefix + '_p' + (i + 1);
+    if (!document.querySelector('input[name="' + name + '"]:checked')) {
+      missing++;
+      if (!firstMissing) {
+        var items = document.querySelectorAll('#' + (prefix === firstKey() ? 'pbi1' : 'pbi2') + '-items .q-blk');
+        if (items[i]) firstMissing = items[i];
+      }
+    }
+  }
+  if (missing > 0) {
+    showErr(errId, 'Please answer all ' + PBI.length + ' items before continuing — ' + missing + ' question' + (missing !== 1 ? 's' : '') + ' still need a response.');
+    if (firstMissing) safeScroll(firstMissing);
+    return false;
+  }
+  hideErr(errId);
+  return true;
+}
+
+/* ══════════════════════════════════════
+   EIPQ RENDER
+══════════════════════════════════════ */
+function renderEIPQ() {
+  var c = document.getElementById('eipq-items');
+  if (c.dataset.rendered) return;
+  c.dataset.rendered = '1';
+  var html = '';
+  for (var i = 0; i < EIPQ.length; i++) {
+    var name = 'e_e' + (i + 1);
+    var scale = '';
+    for (var v = 1; v <= 6; v++) {
+      scale += '<label class="sc-item"><input type="radio" name="' + name + '" value="' + v + '"><span class="sc-btn"><span class="sc-n">' + v + '</span><span class="sc-d"></span></span></label>';
+    }
+    html += '<div class="q-blk">'
+          + '<p class="q-num">Question ' + (i + 1) + ' of ' + EIPQ.length + ' · ' + EIPQ[i].d + '</p>'
+          + '<p class="q-txt">' + EIPQ[i].t + '</p>'
+          + '<div class="sc-grp">' + scale + '</div>'
+          + '<div class="sc-ends"><span>1 — Strongly disagree</span><span>6 — Strongly agree</span></div>'
+          + '</div>';
+  }
+  c.innerHTML = html;
+}
+
+function validateEIPQ() {
+  var missing = 0;
+  var firstMissing = null;
+  var items = document.querySelectorAll('#eipq-items .q-blk');
+  for (var i = 0; i < EIPQ.length; i++) {
+    if (!document.querySelector('input[name="e_e' + (i + 1) + '"]:checked')) {
+      missing++;
+      if (!firstMissing && items[i]) firstMissing = items[i];
+    }
+  }
+  if (missing > 0) {
+    showErr('eipq-err', 'Please answer all ' + EIPQ.length + ' items before continuing — ' + missing + ' question' + (missing !== 1 ? 's' : '') + ' still need a response.');
+    if (firstMissing) safeScroll(firstMissing);
+    return false;
+  }
+  hideErr('eipq-err');
+  return true;
+}
+
+/* ══════════════════════════════════════
+   REVIEW
+══════════════════════════════════════ */
+function buildReview() {
+  var fk = firstKey();
+  var fLabel = fk === 'mother' ? 'PBI — Mother / Primary Caregiver' : 'PBI — Father / Primary Caregiver';
+  var fCount = 0;
+  for (var i = 0; i < PBI.length; i++) {
+    if (document.querySelector('input[name="' + fk + '_p' + (i+1) + '"]:checked')) fCount++;
+  }
+  var rows = [
+    { label: 'Demographic questions', ok: true, val: '5 of 5' },
+    { label: fLabel, ok: fCount === PBI.length, val: fCount + ' of ' + PBI.length }
+  ];
+  if (hasBoth()) {
+    var sCount = 0;
+    for (var j = 0; j < PBI.length; j++) {
+      if (document.querySelector('input[name="father_p' + (j+1) + '"]:checked')) sCount++;
+    }
+    rows.push({ label: 'PBI — Father / Secondary Caregiver', ok: sCount === PBI.length, val: sCount + ' of ' + PBI.length });
+  }
+  var eCount = 0;
+  for (var k = 0; k < EIPQ.length; k++) {
+    if (document.querySelector('input[name="e_e' + (k+1) + '"]:checked')) eCount++;
+  }
+  rows.push({ label: 'EIPQ — Identity questionnaire', ok: eCount === EIPQ.length, val: eCount + ' of ' + EIPQ.length });
+
+  var html = '';
+  for (var r = 0; r < rows.length; r++) {
+    html += '<div class="rv-row"><span class="rv-lbl">' + rows[r].label + '</span>'
+          + '<span class="' + (rows[r].ok ? 'rv-ok' : 'rv-no') + '">' + rows[r].val + '</span></div>';
+  }
+  document.getElementById('review-rows').innerHTML = html;
+}
+
+/* ══════════════════════════════════════
+   WIRE UP ALL BUTTONS
+   Done after DOM is fully parsed (script at
+   end of body = safe in all WebViews without
+   needing DOMContentLoaded)
+══════════════════════════════════════ */
+bind('btn-consent', handleConsent);
+
+bind('btn-demo-back', function() { showPage('pg-consent'); });
+bind('btn-demo-next', function() { if (validateDemo()) showPage('pg-cg'); });
+
+bind('btn-cg-back', function() { showPage('pg-demo'); });
+bind('btn-cg-next', handleCgNext);
+
+bind('btn-pbi1-back', function() { showPage('pg-cg'); });
+bind('btn-pbi1-next', function() {
+  if (!validatePBI(firstKey(), 'pbi1-err')) return;
+  if (hasBoth()) {
+    renderPBI('pbi2-items', secondKey());
+    showPage('pg-pbi2');
+  } else {
+    renderEIPQ();
+    showPage('pg-eipq');
+  }
+});
+
+bind('btn-pbi2-back', function() { showPage('pg-pbi1'); });
+bind('btn-pbi2-next', function() {
+  if (!validatePBI(secondKey(), 'pbi2-err')) return;
+  renderEIPQ();
+  showPage('pg-eipq');
+});
+
+bind('btn-eipq-back', function() { showPage(hasBoth() ? 'pg-pbi2' : 'pg-pbi1'); });
+bind('btn-eipq-next', function() {
+  if (!validateEIPQ()) return;
+  buildReview();
+  showPage('pg-review');
+});
+
+bind('btn-review-back', function() { showPage('pg-eipq'); });
+bind('btn-submit', function() { showPage('pg-done'); });
+
+// Clear consent error when checkbox is tapped
+document.getElementById('consent-box').addEventListener('change', function() {
+  hideErr('consent-err');
+});
+</script>
+</body>
+</html>
